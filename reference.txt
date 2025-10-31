@@ -1,0 +1,8 @@
+Facility Value (Difficulty)
+Discrimination Index (Point-Biserial Correlation)
+Cronbach's Alpha (Overall and "Alpha if Item Deleted")
+Standard Deviation
+Average
+Mean
+Max
+Min

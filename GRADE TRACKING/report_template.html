@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Program Performance Analysis Report</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+        header {
+            text-align: center;
+            padding: 20px 0;
+            background-color: #0056b3;
+            color: white;
+            margin-bottom: 30px;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+        header p {
+            margin: 5px 0 0;
+            font-size: 1.1em;
+        }
+        section {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #0056b3;
+            border-bottom: 2px solid #0056b3;
+            padding-bottom: 10px;
+            margin-top: 0;
+            font-size: 1.8em;
+        }
+        h3 {
+            color: #007bff;
+            font-size: 1.4em;
+            margin-top: 20px;
+        }
+        h4 {
+            color: #007bff;
+            font-size: 1.2em;
+            margin-top: 15px;
+        }
+        p {
+            margin-bottom: 1em;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 20px auto;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #e9ecef;
+            color: #333;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        .conclusion {
+            font-style: italic;
+            color: #555;
+            margin-top: 15px;
+            padding-left: 15px;
+            border-left: 3px solid #007bff;
+        }
+        .highlight {
+            font-weight: bold;
+            color: #d9534f; /* A red color for emphasis */
+        }
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            color: #777;
+            font-size: 0.9em;
+            border-top: 1px solid #eee;
+            margin-top: 30px;
+        }
+        pre {
+            background-color: #e9ecef;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            white-space: pre-wrap; /* Ensures long lines wrap */
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Program Performance Analysis Report</h1>
+        <p>Data-Driven Insights into Program Health and Student Trends</p>
+        <p>Date: October 31, 2025</p>
+    </header>
+
+    <section>
+        <h2>1. Executive Summary</h2>
+        <p class="conclusion">
+            <strong>{{ report_data.headline_message }}</strong>
+        </p>
+        <h3>Key Macro Insights:</h3>
+        <ul>
+            <li>Students within the program consistently demonstrate <span class="highlight">statistically significant annual growth</span> in their overall CEFR scores.</li>
+            <li>However, the average overall performance of <span class="highlight">incoming cohorts has fluctuated</span>, with the earliest cohort (2021) showing significantly higher overall performance than the most recent ones (2024, 2025).</li>
+            <li>The data <span class="highlight">does not support a continual decline in performance since the pandemic</span> for this program, nor significantly lower performance in pandemic-affected cohorts.</li>
+        </ul>
+        <h3>Key Micro Insights:</h3>
+        <ul>
+            <li><span class="highlight">Speaking is the strongest skill overall</span>, while <span class="highlight">Reading is the weakest</span>.</li>
+            <li>There is a <span class="highlight">concerning decline in Listening and Reading scores for newer cohorts (2024, 2025)</span> compared to earlier cohorts across most terms.</li>
+            <li>Writing shows a more mixed trend, with the <span class="highlight">2023 cohort demonstrating particular strength</span> in this area.</li>
+        </ul>
+        <h3>High-Level Recommendations:</h3>
+        <ul>
+            <li>Investigate factors contributing to the higher performance of earlier cohorts and the lower performance of newer cohorts in certain skills.</li>
+            <li>Prioritize curriculum review and targeted interventions for Reading proficiency.</li>
+            <li>Leverage strengths in Speaking to support other skill development.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>2. Introduction</h2>
+        <p>This report provides a comprehensive, data-driven analysis of student performance based on Cambridge English CEFR scores across three academic years (2021-2025 cohorts). The primary objective is to offer program management both macro-level insights into overall program health and trends, as well as micro-level details on skill-specific performance and cohort comparisons.</p>
+        <p>The analysis employs various statistical methods, including descriptive statistics, paired t-tests, one-way ANOVA, Pearson correlation, and Tukey's HSD post-hoc tests, to ensure robust and actionable conclusions.</p>
+    </section>
+
+    <section>
+        <h2>3. Overall Program Performance & Trends (Macro Insights)</h2>
+        <h3>3.1 Individual Student Growth within Academic Years</h3>
+        <p>Analysis of individual student progression reveals a consistent and statistically significant improvement in overall CEFR scores from the beginning to the end of each academic year.</p>
+        <img src="{{ report_data.individual_growth_chart }}" alt="Mean Overall CEFR Performance Across Terms" style="width:80%; max-width:900px;">
+        <h4>Key Findings:</h4>
+        <ul>
+            <li>{{ report_data.individual_growth_conclusion_y1 }}</li>
+            <li>{{ report_data.individual_growth_conclusion_y2 }}</li>
+            <li>{{ report_data.individual_growth_conclusion_y3 }}</li>
+        </ul>
+
+        <h3>3.2 Cohort Performance Comparison</h3>
+        <p>While individual students show growth, a comparison of the average overall CEFR performance across different intake cohorts reveals significant variations.</p>
+        <img src="{{ report_data.cohort_performance_chart }}" alt="Mean Overall CEFR Performance by Cohort" style="width:80%; max-width:900px;">
+        <h4>Cohort Headline Statistics:</h4>
+        <pre>{{ report_data.cohort_headline_stats }}</pre>
+        <h4>Statistical Significance:</h4>
+        <p>{{ report_data.cohort_anova_conclusion }}</p>
+        <p>Further post-hoc analysis (Tukey's HSD) pinpointed the specific differences:</p>
+        <pre>{{ report_data.cohort_tukey_hsd }}</pre>
+        <h4>Key Takeaway:</h4>
+        <p>The 2021 cohort (entered March 2019) demonstrated significantly higher overall average CEFR scores compared to the 2024 and 2025 cohorts. This suggests a potential shift in the baseline proficiency of incoming students over time.</p>
+
+        <h3>3.3 Pandemic Impact Assessment</h3>
+        <p>The analysis explored the hypothesis that student performance has been strongly affected by the pandemic, potentially leading to a decline in scores for more affected cohorts.</p>
+        <h4>Key Findings:</h4>
+        <p>{{ report_data.pandemic_impact_conclusion }}</p>
+        <p>{{ report_data.continual_decline_conclusion }}</p>
+        <h4>Key Takeaway:</h4>
+        <p>For this specific program, the data does not support a hypothesis of declining performance due to the pandemic. Instead, the program has shown overall improvement, and cohorts identified as more affected by the pandemic did not exhibit significantly lower overall CEFR scores.</p>
+    </section>
+
+    <section>
+        <h2>4. Skill-Specific Insights: Micro Trends</h2>
+        <h3>4.1 Overall Skill Strengths and Weaknesses</h3>
+        <p>An examination of average performance across all students and terms for each skill reveals distinct strengths and areas requiring attention.</p>
+        <img src="{{ report_data.overall_skills_chart }}" alt="Overall Skill Strengths and Weaknesses" style="width:80%; max-width:900px;">
+        <h4>Key Findings:</h4>
+        <ul>
+            <li>Strongest Skill: <span class="highlight">{{ report_data.strongest_skill }}</span></li>
+            <li>Weakest Skill: <span class="highlight">{{ report_data.weakest_skill }}</span></li>
+        </ul>
+
+        <h3>4.2 Detailed Skill Trends Across Cohorts and Terms</h3>
+        <p>This section provides a granular view of how each skill's performance has trended across different intake periods (terms) and cohorts, highlighting specific areas of concern or success.</p>
+
+        {% for skill_name in ['Listening', 'Speaking', 'Reading', 'Writing'] %}
+        <h4>{{ skill_name }} Skill Trends</h4>
+        <img src="{{ report_data['skill_trend_chart_' + skill_name.lower()] }}" alt="{{ skill_name }} Skill Trends by Cohort" style="width:80%; max-width:900px;">
+        <pre>{{ report_data['skill_term_analysis_' + skill_name.lower()] }}</pre>
+        {% endfor %}
+    </section>
+
+    <section>
+        <h2>5. Recommendations and Strategic Implications</h2>
+        <h3>Strategic Recommendations:</h3>
+        <ul>
+            <li>**Investigate Cohort Performance Discrepancies:** Conduct qualitative research to understand factors contributing to the higher performance of earlier cohorts (e.g., 2021) and the lower performance of newer cohorts in certain skills. This could involve reviewing entry qualifications, pre-program support, or changes in student demographics.</li>
+            <li>**Curriculum Review for Reading:** Given Reading is the weakest overall skill and shows significant decline in newer cohorts, a comprehensive review of the Reading curriculum, teaching methodologies, and assessment strategies is highly recommended.</li>
+            <li>**Leverage Speaking Strengths:** Explore opportunities to integrate Speaking skills more effectively into other skill development areas, potentially using it as a scaffold for weaker areas.</li>
+        </ul>
+        <h3>Tactical Recommendations:</h3>
+        <ul>
+            <li>**Targeted Reading Interventions:** Implement specific intervention programs or supplementary materials focused on improving Reading proficiency, particularly for incoming students.</li>
+            <li>**Early Assessment and Support:** Enhance early assessment mechanisms to identify students at risk of lower performance in Listening and Reading in newer cohorts, providing timely support.</li>
+            <li>**Best Practice Sharing for Writing:** Analyze the factors contributing to the 2023 cohort's relative strength in Writing and disseminate best practices across the program.</li>
+        </ul>
+    </section>
+
+    <footer>
+        <p>Generated by Gemini CLI Agent</p>
+    </footer>
+</body>
+</html>

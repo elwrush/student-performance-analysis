@@ -1,0 +1,90 @@
+{
+  "title": "A Guide to Building a Flexible, Data-Driven Report Generator",
+  "overview": "This guide outlines a modular architecture for generating reports (HTML and PDF). The core principle is the separation of concerns into three distinct layers: a Content/Data Layer (JSON), a Logic/Calculation Layer (Python), and a Presentation Layer (HTML/CSS). This design allows content creators to modify the report's narrative and data points without needing to change the underlying Python code.",
+  "components": [
+    {
+      "component_name": "The Content and Data Layer (report_content.json)",
+      "purpose": "To decouple all text, labels, and narrative content from the Python script, allowing for easy updates without touching the code.",
+      "best_practices": [
+        {
+          "title": "Use a Structured JSON Format",
+          "description": "Organize all text content in a hierarchical JSON file. Group related strings under logical keys (e.g., `introduction`, `conclusion`, `section_titles`). This makes the content easy to manage and locate."
+        },
+        {
+          "title": "Externalize All Strings",
+          "description": "Never hardcode user-facing strings (like headlines, paragraphs, or even chart titles) in the Python script or HTML template. Every piece of text should originate from the JSON file."
+        },
+        {
+          "title": "Use Placeholders for Dynamic Data",
+          "description": "Within your JSON strings, use placeholders like `{variable_name}` or `{variable_name:.2f}`. The Python script will replace these with calculated values. This is the key to flexibility, as it allows the narrative to be changed independently of the data calculations.",
+          "example": {
+            "json_string": "The total appreciation for the portfolio was {total_appreciation:,.2f} USD, which is an annualized return of {annualized_return:.2%}.",
+            "explanation": "Here, `total_appreciation` and `annualized_return` are calculated in Python and dynamically inserted into the string from the JSON file."
+          }
+        }
+      ]
+    },
+    {
+      "component_name": "The Logic and Calculation Layer (Python Script)",
+      "purpose": "To act as the central engine. It fetches data, performs calculations, and orchestrates the entire report generation process.",
+      "best_practices": [
+        {
+          "title": "Load Content First",
+          "description": "The very first step in your Python script should be to open and load the `report_content.json` file into a dictionary. This makes all the text content available for the rest of the script."
+        },
+        {
+          "title": "Isolate Data Fetching and Calculations",
+          "description": "Create separate, modular functions for fetching data (e.g., from an API or database) and for performing calculations. This keeps the logic clean and easy to maintain."
+        },
+        {
+          "title": "Inject Data into Content Strings",
+          "description": "After performing calculations, use Python's f-string formatting to inject the results into the text strings that were loaded from the JSON file. For example: `final_headline = content[\"report_headline\"]`.format(total_appreciation=calculated_appreciation)`."
+        },
+        {
+          "title": "Create a Single Context Dictionary",
+          "description": "Before rendering the template, consolidate all the data and formatted text strings into a single Python dictionary. This 'context' dictionary is the only object that should be passed to the presentation layer."
+        }
+      ]
+    },
+    {
+      "component_name": "The Presentation Layer (HTML Template with Jinja2)",
+      "purpose": "To define the structure, layout, and styling of the final report. It should be purely for presentation and contain no application logic.",
+      "best_practices": [
+        {
+          "title": "Use a Template Engine like Jinja2",
+          "description": "A template engine allows you to use simple placeholders (e.g., `{{ report_headline }}`) in your HTML. The engine takes your template and the 'context' dictionary from Python and merges them to produce the final HTML."
+        },
+        {
+          "title": "Strict Separation of Concerns",
+          "description": "The HTML template should contain absolutely no business logic. Its only job is to display the data it receives from the context dictionary. All calculations, formatting, and text should be prepared in the Python script beforehand."
+        },
+        {
+          "title": "Template Everything",
+          "description": "Every piece of content in the HTML, from the `<title>` tag to the footer text, should be a Jinja2 placeholder (e.g., `{{ page_title }}`, `{{ footer_text }}`). This ensures that all content is editable through the JSON file."
+        },
+        {
+          "title": "Use External or Embedded CSS for Styling",
+          "description": "Keep your CSS separate from your HTML structure. You can do this by linking to an external `.css` file or by using a `<style>` block in the `<head>` of your HTML template. This makes it easier to change the look and feel of the report without touching the HTML structure."
+        }
+      ]
+    },
+    {
+      "component_name": "The PDF Generation Layer (Playwright)",
+      "purpose": "To convert the final, rendered HTML file into a high-fidelity, professional-looking PDF document.",
+      "best_practices": [
+        {
+          "title": "Use a Headless Browser",
+          "description": "A library like Playwright or Puppeteer is ideal. It renders the HTML and CSS in a real browser engine (like Chromium), ensuring that the PDF is a pixel-perfect representation of the web page."
+        },
+        {
+          "title": "Render HTML to a File First",
+          "description": "The Python script should first save the fully rendered HTML (with all content and data) to a temporary file. Then, it should instruct the headless browser to open this local file."
+        },
+        {
+          "title": "Control PDF Output",
+          "description": "Use the library's built-in options to control the PDF output. You can specify the page size (e.g., 'A4'), margins, whether to print background graphics, and the output path for the final PDF file."
+        }
+      ]
+    }
+  ]
+}
